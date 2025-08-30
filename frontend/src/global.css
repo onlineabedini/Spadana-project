@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", "Inter", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+html,
+body {
+  @apply bg-white;
+  direction: rtl;
+  font-family: var(--font-sans);
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.5s;
+}
+
+/* 404 Page Styles */
+.not-found-content {
+  @apply text-center py-16 px-4;
+  direction: rtl;
+}
+
+.error-code {
+  @apply text-8xl font-bold text-red-500 mb-6;
+  font-family: "Vazirmatn", monospace;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.not-found-content h1 {
+  @apply text-3xl font-semibold text-gray-800 mb-4;
+}
+
+.not-found-content p {
+  @apply text-lg text-gray-600 mb-8;
+}
+
+.error-actions {
+  @apply flex flex-col sm:flex-row gap-4 justify-center items-center;
+}
+
+.back-button,
+.home-button {
+  @apply px-6 py-3 rounded-lg font-medium transition-all duration-200;
+}
+
+.back-button {
+  @apply bg-gray-200 text-gray-700 hover:bg-gray-300;
+}
+
+.home-button {
+  @apply bg-blue-500 text-white hover:bg-blue-600;
+}
+
+.back-button:hover,
+.home-button:hover {
+  @apply transform scale-105;
+}

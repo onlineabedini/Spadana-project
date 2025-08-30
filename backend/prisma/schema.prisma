@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               Int       @id @default(autoincrement())
+  name             String
+  email            String    @unique
+  mobile           String    @unique
+  password         String
+  role             UserRole  @default(USER)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  isEmailVerified  Boolean   @default(false)
+  isMobileVerified Boolean   @default(false)
+  consents         Consent[]
+}
+
+model Otp {
+  id         Int      @id @default(autoincrement())
+  code       String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  identifier String
+  type       OtpType
+
+  @@index([identifier, type])
+}
+
+model Consent {
+  id       Int      @id @default(autoincrement())
+  userId   Int
+  version  String
+  ip       String
+  agreedAt DateTime @default(now())
+  user     User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum OtpType {
+  SMS
+  EMAIL
+}

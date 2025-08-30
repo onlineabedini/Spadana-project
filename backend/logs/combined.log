@@ -1,0 +1,40 @@
+{"level":"info","message":"OTP Queue Service initialized successfully","service":"backend","timestamp":"2025-08-29T18:57:43.622Z"}
+{"level":"info","message":"Database connected successfully","service":"backend","timestamp":"2025-08-29T18:57:43.802Z"}
+{"level":"info","message":"Database connected successfully","service":"backend","timestamp":"2025-08-29T18:57:43.822Z"}
+{"level":"info","message":"Application initialized successfully","service":"backend","timestamp":"2025-08-29T18:57:43.828Z"}
+{"level":"info","message":"Server running on port 3000 in development mode","service":"backend","timestamp":"2025-08-29T18:57:43.830Z"}
+{"level":"info","message":"Development mode: generating OTP directly for EMAIL onlineabedini@gmail.com","service":"backend","timestamp":"2025-08-29T19:01:18.849Z"}
+{"code":"ESOCKET","command":"CONN","host":"142.250.27.108","level":"error","message":"Failed to send email: Client network socket disconnected before secure TLS connection was established","port":465,"service":"backend","stack":"Error: Client network socket disconnected before secure TLS connection was established\n    at TLSSocket.onConnectEnd (node:_tls_wrap:1730:19)\n    at TLSSocket.emit (node:events:536:35)\n    at endReadableNT (node:internal/streams/readable:1698:12)\n    at processTicksAndRejections (node:internal/process/task_queues:82:21)","timestamp":"2025-08-29T19:02:40.360Z"}
+{"code":"ESOCKET","command":"CONN","host":"142.250.27.108","level":"error","message":"Failed to generate OTP directly: Client network socket disconnected before secure TLS connection was established","port":465,"service":"backend","stack":"Error: Client network socket disconnected before secure TLS connection was established\n    at TLSSocket.onConnectEnd (node:_tls_wrap:1730:19)\n    at TLSSocket.emit (node:events:536:35)\n    at endReadableNT (node:internal/streams/readable:1698:12)\n    at processTicksAndRejections (node:internal/process/task_queues:82:21)","timestamp":"2025-08-29T19:02:40.361Z"}
+{"code":"ESOCKET","command":"CONN","host":"142.250.27.108","level":"error","message":"Failed to send OTP: Client network socket disconnected before secure TLS connection was established","port":465,"service":"backend","stack":"Error: Client network socket disconnected before secure TLS connection was established\n    at TLSSocket.onConnectEnd (node:_tls_wrap:1730:19)\n    at TLSSocket.emit (node:events:536:35)\n    at endReadableNT (node:internal/streams/readable:1698:12)\n    at processTicksAndRejections (node:internal/process/task_queues:82:21)","timestamp":"2025-08-29T19:02:40.362Z"}
+{"level":"error","message":"POST /auth/send-otp - 500 - Client network socket disconnected before secure TLS connection was established","service":"backend","stack":"Error: Client network socket disconnected before secure TLS connection was established\n    at TLSSocket.onConnectEnd (node:_tls_wrap:1730:19)\n    at TLSSocket.emit (node:events:536:35)\n    at endReadableNT (node:internal/streams/readable:1698:12)\n    at processTicksAndRejections (node:internal/process/task_queues:82:21)","timestamp":"2025-08-29T19:02:40.363Z"}
+{"level":"info","message":"Development mode: generating OTP directly for EMAIL onlineabedini@gmail.com","service":"backend","timestamp":"2025-08-29T19:02:57.251Z"}
+{"level":"info","message":"Email sent to onlineabedini@gmail.com","service":"backend","timestamp":"2025-08-29T19:03:00.211Z"}
+{"level":"info","message":"OTP generated and sent directly for EMAIL onlineabedini@gmail.com","service":"backend","timestamp":"2025-08-29T19:03:00.212Z"}
+{"level":"info","message":"OTP verified for EMAIL onlineabedini@gmail.com","service":"backend","timestamp":"2025-08-29T19:03:20.619Z"}
+{"level":"info","message":"Development mode: generating OTP directly for SMS 09367312702","service":"backend","timestamp":"2025-08-29T19:03:34.662Z"}
+{"level":"info","message":"Sending SMS to 09367312702: Your OTP code is 610899","service":"backend","timestamp":"2025-08-29T19:03:34.668Z"}
+{"level":"info","message":"OTP generated and sent directly for SMS 09367312702","service":"backend","timestamp":"2025-08-29T19:03:34.669Z"}
+{"level":"info","message":"SMS OTP sent to 09367312702: 610899","service":"backend","timestamp":"2025-08-29T19:03:34.669Z"}
+{"level":"info","message":"OTP verified for SMS 09367312702","service":"backend","timestamp":"2025-08-29T19:03:51.359Z"}
+{"level":"info","message":"CAPTCHA validation successful","service":"backend","timestamp":"2025-08-29T19:04:04.871Z"}
+{"level":"info","message":"User registered: onlineabedini@gmail.com","service":"backend","timestamp":"2025-08-29T19:04:04.992Z"}
+{"level":"info","message":"OTP job added to queue for EMAIL onlineabedini@gmail.com","service":"backend","timestamp":"2025-08-29T19:04:04.999Z"}
+{"level":"info","message":"Processing OTP job (send-otp) for EMAIL onlineabedini@gmail.com","service":"backend","timestamp":"2025-08-29T19:04:05.004Z"}
+{"level":"info","message":"Consent recorded for user: 1 from IP: 78.39.4.23","service":"backend","timestamp":"2025-08-29T19:04:05.700Z"}
+{"level":"info","message":"Email sent to onlineabedini@gmail.com","service":"backend","timestamp":"2025-08-29T19:04:07.231Z"}
+{"level":"info","message":"OTP generated and sent directly for EMAIL onlineabedini@gmail.com","service":"backend","timestamp":"2025-08-29T19:04:07.231Z"}
+{"level":"info","message":"OTP job completed for EMAIL onlineabedini@gmail.com","service":"backend","timestamp":"2025-08-29T19:04:07.231Z"}
+{"level":"info","message":"OTP job 1 completed successfully","service":"backend","timestamp":"2025-08-29T19:04:07.234Z"}
+{"level":"info","message":"OTP Queue Service initialized successfully","service":"backend","timestamp":"2025-08-30T09:01:03.122Z"}
+{"clientVersion":"5.22.0","errorCode":"P1001","level":"error","message":"Failed to connect to database: Can't reach database server at `postgres:5432`\n\nPlease make sure your database server is running at `postgres:5432`.","name":"PrismaClientInitializationError","service":"backend","stack":"PrismaClientInitializationError: Can't reach database server at `postgres:5432`\n\nPlease make sure your database server is running at `postgres:5432`.\n    at t (/app/node_modules/@prisma/client/runtime/library.js:112:2488)\n    at DatabaseManager.connect (/app/src/core/DatabaseManager.ts:15:7)\n    at ServiceContainer.initialize (/app/src/core/ServiceContainer.ts:128:5)\n    at bootstrap (/app/src/index.ts:8:5)","timestamp":"2025-08-30T09:01:08.478Z"}
+{"level":"info","message":"OTP Queue Service initialized successfully","service":"backend","timestamp":"2025-08-30T09:35:38.854Z"}
+{"level":"info","message":"Database connected successfully","service":"backend","timestamp":"2025-08-30T09:35:38.993Z"}
+{"level":"info","message":"Database connected successfully","service":"backend","timestamp":"2025-08-30T09:35:39.018Z"}
+{"level":"info","message":"Application initialized successfully","service":"backend","timestamp":"2025-08-30T09:35:39.022Z"}
+{"level":"info","message":"Server running on port 3000 in development mode","service":"backend","timestamp":"2025-08-30T09:35:39.024Z"}
+{"level":"info","message":"OTP Queue Service initialized successfully","service":"backend","timestamp":"2025-08-30T11:31:30.137Z"}
+{"level":"info","message":"Database connected successfully","service":"backend","timestamp":"2025-08-30T11:31:30.532Z"}
+{"level":"info","message":"Database connected successfully","service":"backend","timestamp":"2025-08-30T11:31:30.590Z"}
+{"level":"info","message":"Application initialized successfully","service":"backend","timestamp":"2025-08-30T11:31:30.602Z"}
+{"level":"info","message":"Server running on port 3000 in development mode","service":"backend","timestamp":"2025-08-30T11:31:30.606Z"}

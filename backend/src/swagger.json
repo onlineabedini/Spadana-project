@@ -1,0 +1,672 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Auth & Legal API",
+    "version": "1.0.0",
+    "description": "API for user authentication, OTP verification, and legal consent management",
+    "contact": {
+      "name": "API Support"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Development server"
+    }
+  ],
+  "paths": {
+    "/auth/captcha": {
+      "get": {
+        "tags": ["Authentication"],
+        "summary": "Get CAPTCHA Question",
+        "description": "Get a CAPTCHA question for registration",
+        "responses": {
+          "200": {
+            "description": "CAPTCHA question retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaptchaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "User Registration",
+        "description": "Register new user with CAPTCHA validation",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Registration successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data or CAPTCHA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "User already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Failed to queue verification email",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/verify": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Verify OTP",
+        "description": "Verify OTP code for phone or email verification",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OTP verified successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyOtpResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or expired OTP",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/resend": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Resend OTP",
+        "description": "Resend OTP code with CAPTCHA validation and rate limiting (3 per 10 mins)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResendOtpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OTP resend queued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResendOtpResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data or CAPTCHA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many resend attempts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/send-otp": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Send OTP",
+        "description": "Send OTP code with rate limiting (10 per 10 mins)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendOtpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OTP sent or queued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendOtpResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data or OTP type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/legal/terms": {
+      "get": {
+        "tags": ["Legal"],
+        "summary": "Get Terms and Conditions",
+        "description": "Get website terms and conditions text",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/legal/consents": {
+      "post": {
+        "tags": ["Legal"],
+        "summary": "Record Consent",
+        "description": "Record user consent to terms and conditions",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Consent recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CaptchaResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "question": {
+                "type": "string",
+                "description": "CAPTCHA question"
+              }
+            }
+          }
+        }
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "required": ["name", "email", "mobile", "password", "captcha"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "User's full name",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "User's email"
+          },
+          "mobile": {
+            "type": "string",
+            "description": "Mobile phone number",
+            "pattern": "^09[0-9]{9}$"
+          },
+          "password": {
+            "type": "string",
+            "description": "Password",
+            "minLength": 8
+          },
+          "captcha": {
+            "$ref": "#/components/schemas/Captcha"
+          }
+        }
+      },
+      "RegisterResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "example": "Email verification required"
+              },
+              "userId": {
+                "type": "integer",
+                "description": "ID of created user"
+              }
+            }
+          }
+        }
+      },
+      "VerifyOtpRequest": {
+        "type": "object",
+        "required": ["identifier", "type", "code"],
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "description": "Phone number or email address"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["SMS", "EMAIL"],
+            "description": "OTP type"
+          },
+          "code": {
+            "type": "string",
+            "description": "OTP code",
+            "minLength": 4,
+            "maxLength": 6
+          }
+        }
+      },
+      "VerifyOtpResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "example": "Verification successful"
+              },
+              "type": {
+                "type": "string",
+                "enum": ["SMS", "EMAIL"]
+              },
+              "identifier": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ResendOtpRequest": {
+        "type": "object",
+        "required": ["identifier", "type", "captcha"],
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "description": "Phone number or email address"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["SMS", "EMAIL"],
+            "description": "OTP type"
+          },
+          "captcha": {
+            "$ref": "#/components/schemas/Captcha"
+          }
+        }
+      },
+      "ResendOtpResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "example": "OTP resend queued"
+              }
+            }
+          }
+        }
+      },
+      "SendOtpRequest": {
+        "type": "object",
+        "required": ["identifier", "type"],
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "description": "Phone number or email address"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["SMS", "EMAIL"],
+            "description": "OTP type"
+          }
+        }
+      },
+      "SendOtpResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "example": "SMS OTP queued"
+              },
+              "code": {
+                "type": "string",
+                "description": "OTP code (only in development mode)"
+              }
+            }
+          }
+        }
+      },
+      "ConsentRequest": {
+        "type": "object",
+        "required": ["userId"],
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "description": "User ID"
+          },
+          "ip": {
+            "type": "string",
+            "description": "IP address (optional, will be auto-detected if not provided)"
+          }
+        }
+      },
+      "ConsentResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "example": "Consent recorded"
+              }
+            }
+          }
+        }
+      },
+      "TermsResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "terms": {
+                "type": "string",
+                "description": "Terms and conditions text"
+              },
+              "version": {
+                "type": "string",
+                "description": "Current version"
+              }
+            }
+          }
+        }
+      },
+      "Captcha": {
+        "type": "object",
+        "required": ["question", "answer"],
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "CAPTCHA question"
+          },
+          "answer": {
+            "type": "string",
+            "description": "CAPTCHA answer"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": false
+          },
+          "error": {
+            "type": "string",
+            "description": "Error message"
+          }
+        }
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "User ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Full name"
+          },
+          "email": {
+            "type": "string",
+            "description": "Email"
+          },
+          "mobile": {
+            "type": "string",
+            "description": "Phone number"
+          },
+          "role": {
+            "type": "string",
+            "enum": ["USER", "ADMIN"],
+            "description": "User role"
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "Verification status"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation date"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update date"
+          }
+        }
+      },
+      "Otp": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "OTP ID"
+          },
+          "identifier": {
+            "type": "string",
+            "description": "Phone number or email"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["SMS", "EMAIL"],
+            "description": "OTP type"
+          },
+          "code": {
+            "type": "string",
+            "description": "OTP code"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Expiration date"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation date"
+          }
+        }
+      },
+      "Consent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Consent ID"
+          },
+          "userId": {
+            "type": "integer",
+            "description": "User ID"
+          },
+          "version": {
+            "type": "string",
+            "description": "Terms version"
+          },
+          "ip": {
+            "type": "string",
+            "description": "IP address"
+          },
+          "agreedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Agreement date"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "rateLimit": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RateLimit-Remaining",
+        "description": "Rate limiting header"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Authentication",
+      "description": "User authentication and registration operations"
+    },
+    {
+      "name": "Legal",
+      "description": "Terms and conditions and consent management"
+    }
+  ]
+}
